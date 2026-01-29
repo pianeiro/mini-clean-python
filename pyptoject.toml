@@ -1,0 +1,5 @@
+[project]
+name = "mini-clean"
+version = "0.1.0a0"
+description = "Overengineered BMI calculator for Clean Architecture studies"
+requires-python = ">=3.11"
