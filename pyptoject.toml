@@ -3,3 +3,13 @@ name = "mini-clean"
 version = "0.1.0a0"
 description = "Overengineered BMI calculator for Clean Architecture studies"
 requires-python = ">=3.11"
+
+[project.optional-dependencies]
+dev = ["pytest", "mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
