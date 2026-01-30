@@ -6,20 +6,21 @@ structural properties of the Person entity in isolation from
 infrastructure or application layers.
 """
 
-from types import ModuleType
-
 from mini_clean.domain.entities.person import Person
 
-class TestPerson:
+class TestPersonClass:
     """
-    Tests for the Person entity.
+    Tests for the Person entity instantiation.
 
     This test suite validates the most fundamental expectations about
-    the Person domain entity, starting with its existence and basic
-    instantiation semantics.
+    the Person domain entity's instantiation.
     """
 
-    def test_person_class_exsists(self) -> None:
+    def setup_method(self) -> None:
+        self.dummy_height: float = 1.7
+        self.dummy_weight: float = 70
+
+    def test_class_exsists(self) -> None:
         """
         Verify that the Person class exists and is importable.
 
@@ -27,7 +28,7 @@ class TestPerson:
         imported and that it exposes a Person class, which is a minimum
         requirement for subsequent domain-level behavior tests.
         """
-        
+        from types import ModuleType
         from importlib import import_module
 
         sut_path : str = 'mini_clean.domain.entities.person'
@@ -36,7 +37,7 @@ class TestPerson:
 
         assert hasattr(sut, 'Person')
     
-    def test_person_class_can_be_instantied(self) -> None:
+    def test_class_can_be_instantied(self) -> None:
         """
         Verify that the Person class can be instantiated.
 
@@ -44,14 +45,11 @@ class TestPerson:
         (SUT) does not raise errors and results in a non-null object, which
         is a basic requirement for any domain entity.
         """
-        dummy_height = 1.7
-        dummy_weight = 70
-
-        sut: Person = Person(dummy_height, dummy_weight)
+        sut: Person = Person(self.dummy_height, self.dummy_weight)
 
         assert sut is not None
     
-    def test_person_class_returns_the_right_type(self) -> None:
+    def test_class_returns_the_right_type(self) -> None:
         """
         Verify that instantiating the Person class returns an object
         of the expected type.
@@ -60,28 +58,25 @@ class TestPerson:
         whose runtime type is Person, ensuring type correctness at the
         most fundamental level.
         """
-        dummy_height = 1.7
-        dummy_weight = 70
-
-        sut: Person = Person(dummy_height, dummy_weight)
+        sut: Person = Person(self.dummy_height, self.dummy_weight)
 
         assert isinstance(sut, Person)
 
 
 class TestHeightProperty:
+    def setup_method(self) -> None:
+        self.dummy_weight: float = 70
+        self.dummy_height: float = 1.7
 
-    def test_the_property_exists(self) -> None:
-        dummy_weight: float = 70
-        dummy_height: float = 1.7
-        cut: Person = Person(dummy_height, dummy_weight)
+    def test_property_exists(self) -> None:
+        cut: Person = Person(self.dummy_height, self.dummy_weight)
 
         assert cut.height is not None
 
 
-    def test_the_property_returns_the_corresponding_parameter(self) -> None:
-        dummy_weight: float = 70
+    def test_property_returns_the_corresponding_parameter(self) -> None:
         height: float = 1.7
-        cut: Person = Person(height, dummy_weight)
+        cut: Person = Person(height, self.dummy_weight)
 
         sut: float = cut.height
 
