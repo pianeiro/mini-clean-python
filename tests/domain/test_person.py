@@ -44,7 +44,10 @@ class TestPerson:
         (SUT) does not raise errors and results in a non-null object, which
         is a basic requirement for any domain entity.
         """
-        sut: Person = Person()
+        dummy_height = 1.7
+        dummy_weight = 70
+
+        sut: Person = Person(dummy_height, dummy_weight)
 
         assert sut is not None
     
@@ -57,6 +60,29 @@ class TestPerson:
         whose runtime type is Person, ensuring type correctness at the
         most fundamental level.
         """
-        sut: Person = Person()
+        dummy_height = 1.7
+        dummy_weight = 70
+
+        sut: Person = Person(dummy_height, dummy_weight)
 
         assert isinstance(sut, Person)
+
+
+class TestHeightProperty:
+
+    def test_the_property_exists(self) -> None:
+        dummy_weight: float = 70
+        dummy_height: float = 1.7
+        cut: Person = Person(dummy_height, dummy_weight)
+
+        assert cut.height is not None
+
+
+    def test_the_property_returns_the_corresponding_parameter(self) -> None:
+        dummy_weight: float = 70
+        height: float = 1.7
+        cut: Person = Person(height, dummy_weight)
+
+        sut: float = cut.height
+
+        assert sut == height
